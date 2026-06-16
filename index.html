@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design for Deeper Learning Kaleidoscope – Project Unpacking Organizer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink:    #F2A7BB;
+    --yellow:  #F5D97A;
+    --teal:    #7ECFCF;
+    --blue:    #A8C8E8;
+    --green:   #A8D8A8;
+    --lavender:#C8B4E8;
+    --coral:   #F4A07A;
+    --mint:    #A8E8D8;
+    --peach:   #F8C8A8;
+    --sky:     #B8D8F8;
+    --ink:     #1A1A2E;
+    --soft:    #F9F7F4;
+    --border:  #D8D0C8;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--soft);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    color: white;
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 80px
+    );
+  }
+  .header-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    max-width: 580px;
+  }
+  .color-strip {
+    display: flex;
+    height: 6px;
+    margin-top: 24px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .color-strip span {
+    flex: 1;
+  }
+
+  /* ── INSTRUCTIONS ── */
+  .instructions {
+    max-width: 960px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .instructions-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .instructions p {
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.6;
+  }
+  .instructions strong { color: var(--ink); }
+
+  /* ── GRID ── */
+  .grid {
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    transition: box-shadow 0.2s;
+    border: 1.5px solid rgba(0,0,0,0.06);
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: filter 0.15s;
+  }
+  .card-header:hover { filter: brightness(0.96); }
+
+  .card-emoji { font-size: 22px; flex-shrink: 0; }
+
+  .card-labels { flex: 1; }
+  .card-label-en {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .card-label-pt {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(26,26,46,0.6);
+    margin-top: 2px;
+  }
+
+  .card-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .card.open .card-toggle { transform: rotate(180deg); }
+
+  /* ── CARD BODY ── */
+  .card-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .card.open .card-body { grid-template-rows: 1fr; }
+  .card-body-inner { overflow: hidden; }
+
+  .card-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1.5px solid rgba(0,0,0,0.08);
+  }
+
+  .col {
+    padding: 16px 18px 18px;
+  }
+  .col + .col {
+    border-left: 1.5px solid rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.4);
+  }
+
+  .col-lang {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(26,26,46,0.4);
+    margin-bottom: 6px;
+  }
+  .col-prompt {
+    font-size: 13px;
+    color: rgba(26,26,46,0.75);
+    font-style: italic;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+
+  /* ── WRITING AREA ── */
+  .write-area {
+    width: 100%;
+    min-height: 90px;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.7);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.6;
+  }
+  .write-area:focus {
+    border-color: rgba(0,0,0,0.35);
+    background: white;
+  }
+  .write-area::placeholder { color: #bbb; }
+
+  /* ── CAPTURE ROW (questions/ideas strip) ── */
+  .capture-row {
+    background: var(--ink);
+    padding: 14px 18px;
+    border-top: 1.5px solid rgba(0,0,0,0.08);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .capture-row-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    flex-shrink: 0;
+    padding-top: 10px;
+    min-width: 90px;
+  }
+  .capture-fields {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .capture-field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .capture-field textarea {
+    width: 100%;
+    height: 54px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    color: white;
+    background: rgba(255,255,255,0.08);
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .capture-field textarea:focus {
+    border-color: var(--yellow);
+    background: rgba(255,255,255,0.12);
+  }
+  .capture-field textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+  /* ── PRINT BUTTON ── */
+  .actions {
+    max-width: 960px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+  .btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-print { background: var(--ink); color: white; }
+  .btn-expand { background: white; color: var(--ink); border: 1.5px solid var(--border); }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .header { background: #1A1A2E !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 24px 32px; }
+    .card { break-inside: avoid; box-shadow: none; border: 1.5px solid #ddd; }
+    .card-body { grid-template-rows: 1fr !important; }
+    .card-toggle { display: none; }
+    .card-header { cursor: default; }
+    .actions, .instructions { display: none; }
+    .write-area { min-height: 70px; background: white; }
+    .capture-row { background: #1A1A2E !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .capture-field textarea { background: rgba(255,255,255,0.1) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .grid { gap: 10px; }
+    .color-strip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Project Unpacking Organizer</div>
+    <h1>Design for Deeper Learning<br>Kaleidoscope</h1>
+    <p class="header-sub">Capture your questions and ideas as you unpack — use these notes to design what comes next. / Capture as suas questões e ideias enquanto descompacta — use estas notas para desenhar o que vem a seguir.</p>
+    <div class="color-strip">
+      <span style="background:#F2A7BB"></span>
+      <span style="background:#F5D97A"></span>
+      <span style="background:#7ECFCF"></span>
+      <span style="background:#A8C8E8"></span>
+      <span style="background:#A8D8A8"></span>
+      <span style="background:#C8B4E8"></span>
+      <span style="background:#F4A07A"></span>
+      <span style="background:#A8E8D8"></span>
+      <span style="background:#F8C8A8"></span>
+    </div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-expand" onclick="expandAll()">Expand All</button>
+  <button class="btn btn-print" onclick="window.print()">🖨 Print</button>
+</div>
+
+<div class="instructions">
+  <div class="instructions-icon">💡</div>
+  <p><strong>How to use:</strong> Click any section to open it. Write your reflections in English or Portuguese (or both!). The <strong>Questions & Ideas</strong> strip at the bottom of each card is your space to capture what's sparking for you — questions to explore, ideas for tomorrow's design.</p>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const sections = [
+  {
+    emoji: "🎯",
+    color: "#F2A7BB",
+    en_label: "Product",
+    pt_label: "Produto",
+    en_prompt: "What will we make, build, or do that would have an impact on us or the world around us?",
+    pt_prompt: "O que vamos criar, construir ou fazer que terá um impacto sobre nós ou sobre o mundo ao nosso redor?",
+  },
+  {
+    emoji: "❓",
+    color: "#F5D97A",
+    en_label: "Essential Question",
+    pt_label: "Pergunta Essencial",
+    en_prompt: "What question(s) will guide the project and learning?",
+    pt_prompt: "Que pergunta(s) guiará(ão) o projeto e a aprendizagem?",
+  },
+  {
+    emoji: "🤝",
+    color: "#7ECFCF",
+    en_label: "Community Partners",
+    pt_label: "Parceiros da Comunidade",
+    en_prompt: "What organizations and individuals will collaborate and enhance the learning?",
+    pt_prompt: "Que organizações e indivíduos irão colaborar e aprimorar a aprendizagem?",
+  },
+  {
+    emoji: "🪞",
+    color: "#A8C8E8",
+    en_label: "Reflection",
+    pt_label: "Reflexão",
+    en_prompt: "What opportunities are there for learners to reflect on their academic and socio-emotional development?",
+    pt_prompt: "Que oportunidades existem para os alunos refletirem sobre seu desenvolvimento académico e socioemocional?",
+  },
+  {
+    emoji: "📊",
+    color: "#A8D8A8",
+    en_label: "Assessment",
+    pt_label: "Avaliação",
+    en_prompt: "In what ways can we demonstrate what we have learned and how we have grown?",
+    pt_prompt: "De que maneiras podemos demonstrar o que aprendemos e como crescemos?",
+  },
+  {
+    emoji: "🌟",
+    color: "#C8B4E8",
+    en_label: "Exhibition",
+    pt_label: "Apresentação / Exposição",
+    en_prompt: "How will we celebrate and share their learning with others?",
+    pt_prompt: "Como iremos celebrar e compartilhar a aprendizagem com os outros?",
+  },
+  {
+    emoji: "🚀",
+    color: "#F4A07A",
+    en_label: "Project Launch",
+    pt_label: "Lançamento do Projeto",
+    en_prompt: "What shared experiences will engage the community of learners in the content, skills, and mindsets of the project?",
+    pt_prompt: "Que experiências compartilhadas envolverão a comunidade de aprendentes no conteúdo, nas competências e no mindset do projeto?",
+  },
+  {
+    emoji: "📚",
+    color: "#A8E8D8",
+    en_label: "Core Content",
+    pt_label: "Conteúdo Principal",
+    en_prompt: "What will we need to learn and practice in order to engage in the project?",
+    pt_prompt: "O que precisaremos de aprender e praticar para nos envolvermos no projeto?",
+  },
+  {
+    emoji: "🔄",
+    color: "#F8C8A8",
+    en_label: "Critique & Revision",
+    pt_label: "Crítica e Revisão",
+    en_prompt: "How will opportunities for feedback and refinement be embedded in the project?",
+    pt_prompt: "Como é que as oportunidades de feedback e aprimoramento serão incorporadas ao projeto?",
+  },
+];
+
+function createCard(section, index) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.id = `card-${index}`;
+
+  card.innerHTML = `
+    <div class="card-header" style="background:${section.color}20; border-left: 5px solid ${section.color};" onclick="toggleCard(${index})">
+      <span class="card-emoji">${section.emoji}</span>
+      <div class="card-labels">
+        <div class="card-label-en">${section.en_label}</div>
+        <div class="card-label-pt">${section.pt_label}</div>
+      </div>
+      <div class="card-toggle">▾</div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-content">
+          <div class="col">
+            <div class="col-lang">English</div>
+            <div class="col-prompt">${section.en_prompt}</div>
+            <textarea class="write-area" placeholder="Write your thoughts here…" aria-label="${section.en_label} notes in English"></textarea>
+          </div>
+          <div class="col">
+            <div class="col-lang">Português</div>
+            <div class="col-prompt">${section.pt_prompt}</div>
+            <textarea class="write-area" placeholder="Escreva os seus pensamentos aqui…" aria-label="${section.pt_label} notas em Português"></textarea>
+          </div>
+        </div>
+        <div class="capture-row">
+          <div class="capture-row-label">✏️ Questions<br>& Ideas</div>
+          <div class="capture-fields">
+            <div class="capture-field">
+              <label>Questions this raises</label>
+              <textarea placeholder="What am I wondering? / O que estou a questionar?"></textarea>
+            </div>
+            <div class="capture-field">
+              <label>Ideas for tomorrow's design</label>
+              <textarea placeholder="What might I try next? / O que posso tentar a seguir?"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function toggleCard(index) {
+  const card = document.getElementById(`card-${index}`);
+  card.classList.toggle('open');
+}
+
+function expandAll() {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('open'));
+}
+
+const grid = document.getElementById('grid');
+sections.forEach((s, i) => grid.appendChild(createCard(s, i)));
+</script>
+</body>
+</html>
